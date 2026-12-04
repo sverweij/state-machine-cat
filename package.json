@@ -89,33 +89,33 @@
     "state-machine-cat": "dist/cli/main.mjs"
   },
   "dependencies": {
-    "@hpcc-js/wasm-graphviz": "1.30.0",
-    "fast-xml-parser": "5.12.1",
+    "@hpcc-js/wasm-graphviz": "1.32.1",
+    "fast-xml-parser": "5.12.2",
     "he": "2.0.0",
     "neotraverse": "^0.6.18"
   },
   "devDependencies": {
     "@types/he": "1.2.3",
     "@types/mocha": "10.0.10",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "@types/semver": "7.8.0",
     "ajv": "8.20.0",
     "c8": "12.0.0",
     "clean-pkg-json": "2.1.0",
-    "dependency-cruiser": "^18.9.0",
+    "dependency-cruiser": "^18.9.1",
     "esbuild": "0.28.2",
     "grammkit": "0.7.2",
     "husky": "9.1.7",
     "is-pdf": "1.0.0",
     "is-png": "3.0.1",
-    "lint-staged": "17.6.2",
+    "lint-staged": "17.7.1",
     "mocha": "12.0.3",
     "npm-run-all2": "9.1.0",
-    "oxlint": "1.94.0",
+    "oxlint": "1.99.0",
     "peggy": "5.1.1",
-    "prettier": "3.10.1",
-    "tsx": "4.23.15",
-    "typescript": "7.1.0-beta",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
     "upem": "11.0.3",
     "watskeburt": "6.0.0",
     "xml-name-validator": "5.0.0"
@@ -147,16 +147,6 @@
         "package": "neotraverse",
         "policy": "wanted",
         "because": "tests fail when bumping 0.6 -> 1.0"
-      },
-      {
-        "package": "dependency-cruiser",
-        "policy": "wanted",
-        "because": "we're running for the beta for a bit to verify working with typescript 7.1 (beta)"
-      },
-      {
-        "package": "typescript",
-        "policy": "pin",
-        "because": "we're running with beta 7.1 for a bit"
       }
     ]
   },
