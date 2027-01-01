@@ -89,7 +89,7 @@
     "state-machine-cat": "dist/cli/main.mjs"
   },
   "dependencies": {
-    "@hpcc-js/wasm-graphviz": "1.32.1",
+    "@hpcc-js/wasm-graphviz": "1.32.2",
     "fast-xml-parser": "5.12.2",
     "he": "2.0.0",
     "neotraverse": "^0.6.18"
@@ -99,7 +99,7 @@
     "@types/mocha": "10.0.10",
     "@types/node": "26.6.12",
     "@types/semver": "7.8.0",
-    "ajv": "8.20.0",
+    "ajv": "8.21.0",
     "c8": "12.0.0",
     "clean-pkg-json": "2.1.0",
     "dependency-cruiser": "^18.9.1",
@@ -111,10 +111,10 @@
     "lint-staged": "17.7.1",
     "mocha": "12.0.3",
     "npm-run-all2": "9.1.0",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "peggy": "5.1.1",
     "prettier": "3.10.3",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "7.1.2",
     "upem": "11.0.3",
     "watskeburt": "6.0.0",
@@ -122,24 +122,22 @@
   },
   "overrides": {
     "test-exclude": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.9"
+      "glob": "^15.0.13",
+      "minimatch": "^11.0.33"
     },
     "c8": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.9"
+      "glob": "^15.0.13",
+      "minimatch": "^11.0.33"
     },
     "mocha": {
       "diff": "^8.0.3",
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.9",
-      "serialize-javascript": "^7.0.3"
+      "glob": "^15.0.13",
+      "minimatch": "^11.0.33",
+      "serialize-javascript": "^7.1.7"
+    },
+    "upem": {
+      "glob": "^15.0.13"
     }
-  },
-  "resolutions": {
-    "glob": "^13.0.6",
-    "mocha/**/diff": "^8.0.3",
-    "mocha/**/serialize-javascript": "^7.0.3"
   },
   "upem": {
     "policies": [
