@@ -1,4 +1,4 @@
-import{b as e}from"./chunk-KMQXAY42.js";import{a as u}from"./chunk-NRSRDQQ6.js";import"./chunk-L2JDUAMS.js";var i=4;function s(n,r){let t=/^(?!\s*$)/gm;return n.replaceAll(t," ".repeat(r))}function c(n){let r="";return n.event&&(r+=` event="${e(n.event)}"`),n.cond&&(r+=` cond="${e(n.cond)}"`),n.type&&(r+=` type="${e(n.type)}"`),r+=` target="${e(n.target)}"`,r}function g(n,r){let t=`
+import{b as e}from"./chunk-KMQXAY42.js";import{a as u}from"./chunk-PSX67V4E.js";import"./chunk-VYAE52PA.js";var i=4;function s(n,r){let t=/^(?!\s*$)/gm;return n.replaceAll(t," ".repeat(r))}function c(n){let r="";return n.event&&(r+=` event="${e(n.event)}"`),n.cond&&(r+=` cond="${e(n.cond)}"`),n.type&&(r+=` type="${e(n.type)}"`),r+=` target="${e(n.target)}"`,r}function g(n,r){let t=`
 <transition${c(n)}/>`;return s(t,r*i)}function d(n,r){let t=`
 <transition${c(n)}>
     ${e(n.action)}
@@ -9,4 +9,4 @@ import{b as e}from"./chunk-KMQXAY42.js";import{a as u}from"./chunk-NRSRDQQ6.js";
 <scxml xmlns="http://www.w3.org/2005/07/scxml" ${I(n.initial)}version="1.0">${l(n.states)}
 </scxml>
 `}var J=n=>o(u(n)),j=J;export{j as default};
-//# sourceMappingURL=scxml-L37QHLPQ.js.map
+//# sourceMappingURL=scxml-MFQ5MZE5.js.map

@@ -49,6 +49,17 @@ export function isCompositeSelf(pStateMachineModel, pTransition) {
 		pTransition.type !== "internal"
 	);
 }
+export function isExternalAncestorDescendantTransition(
+	pStateMachineModel,
+	pTransition,
+) {
+	return (
+		pTransition.type !== "internal" &&
+		pTransition.from !== pTransition.to &&
+		(pStateMachineModel.isAncestorOf(pTransition.from, pTransition.to) ||
+			pStateMachineModel.isAncestorOf(pTransition.to, pTransition.from))
+	);
+}
 export function noteToLabel(pNote) {
 	return pNote.map(escapeString).join("");
 }

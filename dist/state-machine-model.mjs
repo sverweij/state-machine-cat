@@ -59,6 +59,17 @@ export default class StateMachineModel {
 				pTransition.type !== "internal",
 		);
 	}
+	findExternalAncestorDescendantTransitions(pStateName) {
+		return this.#flattenedTransitions.filter(
+			(pTransition) =>
+				pTransition.type !== "internal" &&
+				pTransition.from !== pTransition.to &&
+				((pTransition.from === pStateName &&
+					this.isAncestorOf(pStateName, pTransition.to)) ||
+					(pTransition.to === pStateName &&
+						this.isAncestorOf(pStateName, pTransition.from))),
+		);
+	}
 	findTransitionsByFrom(pFromStateName) {
 		return this.#flattenedTransitions.filter(
 			(pTransition) => pTransition.from === pFromStateName,
@@ -80,5 +91,17 @@ export default class StateMachineModel {
 				this.#flattenedStates.get(pTransition.to)?.parent ===
 					this.#flattenedStates.get(pStateName)?.parent,
 		);
+	}
+	isAncestorOf(pAncestor, pDescendant) {
+		let lCurrent = pDescendant;
+		const lVisited = new Set();
+		while (typeof lCurrent === "string" && lCurrent !== pAncestor) {
+			if (lVisited.has(lCurrent)) {
+				return false;
+			}
+			lVisited.add(lCurrent);
+			lCurrent = this.#flattenedStates.get(lCurrent)?.parent;
+		}
+		return lCurrent === pAncestor;
 	}
 }

@@ -11,6 +11,7 @@ import {
 	formatActionType,
 	getTransitionPorts,
 	isCompositeSelf,
+	isExternalAncestorDescendantTransition,
 	isVertical,
 	noteToLabel,
 	normalizeState,
@@ -79,14 +80,16 @@ function compositeRegular(
 	const lLabelTag = `${pIndent}    <table cellborder="0" border="0">
 ${pIndent}      <tr><td>${lLabel}</td></tr>${lActions}
 ${pIndent}    </table>`;
-	const lSelfTransitionHelperPoints = pModel
-		.findExternalSelfTransitions(pState.name)
+	const lExternalTransitionHelperPoints = [
+		...pModel.findExternalSelfTransitions(pState.name),
+		...pModel.findExternalAncestorDescendantTransitions(pState.name),
+	]
 		.map(
 			(pTransition) =>
 				`${pIndent}  "self_tr_${pTransition.from}_${pTransition.to}_${pTransition.id}" [shape=point style=invis width=0 height=0 fixedsize=true]\n`,
 		)
 		.join("");
-	return `${lSelfTransitionHelperPoints}${pIndent}  subgraph "cluster_${pState.name}" {
+	return `${lExternalTransitionHelperPoints}${pIndent}  subgraph "cluster_${pState.name}" {
 ${pIndent}    class="${pState.class}" label= <
 ${lLabelTag}
 ${pIndent}    > style=${lStyle} penwidth=${lPenWidth}${pState.colorAttribute}${pState.fontColorAttribute}
@@ -232,7 +235,10 @@ function transition(pTransition, pIndent, pOptions, pModel) {
 		lColorAttribute = ` color="${lSanitizedColor}"`;
 		lFontColorAttribute = ` fontcolor="${lSanitizedColor}"`;
 	}
-	if (isCompositeSelf(pModel, pTransition)) {
+	if (
+		isCompositeSelf(pModel, pTransition) ||
+		isExternalAncestorDescendantTransition(pModel, pTransition)
+	) {
 		const { lTailPorts, lHeadPorts } = getTransitionPorts(
 			pOptions,
 			pModel,
