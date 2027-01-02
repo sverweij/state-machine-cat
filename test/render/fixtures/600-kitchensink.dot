@@ -15,6 +15,7 @@ digraph "state transitions" {
       <tr><td width="48" cellpadding="7">standby</td></tr>
     </table>
   >]
+  "self_tr_on_paused_16" [shape=point style=invis width=0 height=0 fixedsize=true]
   subgraph "cluster_on" {
     class="state regular" label= <
     <table cellborder="0" border="0">
@@ -57,6 +58,7 @@ digraph "state transitions" {
   "final" [shape=circle style=filled class="state final" color="black" fillcolor="black" fixedsize=true height=0.15 peripheries=2 label=""]
 
   "off" -> "stopped" [label="power   \l" class="transition"]
-  "on" -> "paused" [label="random occasions   \l" class="transition" ltail="cluster_on"]
+  "on" -> "self_tr_on_paused_16" [label="random occasions   \l" arrowhead=none class="transition" tailport="e" headport="e" ltail="cluster_on"]
+  "self_tr_on_paused_16" -> "paused" [class="transition" tailport="w"]
   "playing" -> "broken" [label="thing is past guarantee end date   \l" class="transition"]
 }

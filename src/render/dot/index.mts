@@ -23,6 +23,7 @@ import {
   formatActionType,
   getTransitionPorts,
   isCompositeSelf,
+  isExternalAncestorDescendantTransition,
   isVertical,
   type IStateNormalized,
   noteToLabel,
@@ -109,15 +110,17 @@ function compositeRegular(
 ${pIndent}      <tr><td>${lLabel}</td></tr>${lActions}
 ${pIndent}    </table>`;
 
-  const lSelfTransitionHelperPoints = pModel
-    .findExternalSelfTransitions(pState.name)
+  const lExternalTransitionHelperPoints = [
+    ...pModel.findExternalSelfTransitions(pState.name),
+    ...pModel.findExternalAncestorDescendantTransitions(pState.name),
+  ]
     .map(
       (pTransition) =>
         `${pIndent}  "self_tr_${pTransition.from}_${pTransition.to}_${pTransition.id}" [shape=point style=invis width=0 height=0 fixedsize=true]\n`,
     )
     .join("");
 
-  return `${lSelfTransitionHelperPoints}${pIndent}  subgraph "cluster_${pState.name}" {
+  return `${lExternalTransitionHelperPoints}${pIndent}  subgraph "cluster_${pState.name}" {
 ${pIndent}    class="${pState.class}" label= <
 ${lLabelTag}
 ${pIndent}    > style=${lStyle} penwidth=${lPenWidth}${pState.colorAttribute}${pState.fontColorAttribute}
@@ -333,9 +336,14 @@ function transition(
     lFontColorAttribute = ` fontcolor="${lSanitizedColor}"`;
   }
 
-  if (isCompositeSelf(pModel, pTransition)) {
-    // for self-transitions to/ from composite states ensure the transition leaves
-    // and enters to/ from the right side of the state
+  if (
+    isCompositeSelf(pModel, pTransition) ||
+    isExternalAncestorDescendantTransition(pModel, pTransition)
+  ) {
+    // for self-transitions to/ from composite states and for external
+    // transitions between a composite state and one of its descendants
+    // ensure the transition leaves and enters to/ from the right side
+    // of the state (via the helper point outside the composite cluster)
     const { lTailPorts, lHeadPorts } = getTransitionPorts(
       pOptions,
       pModel,

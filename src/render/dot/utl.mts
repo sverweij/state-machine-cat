@@ -76,6 +76,18 @@ export function isCompositeSelf(
   );
 }
 
+export function isExternalAncestorDescendantTransition(
+  pStateMachineModel: StateMachineModel,
+  pTransition: ITransition,
+): boolean {
+  return (
+    pTransition.type !== "internal" &&
+    pTransition.from !== pTransition.to &&
+    (pStateMachineModel.isAncestorOf(pTransition.from, pTransition.to) ||
+      pStateMachineModel.isAncestorOf(pTransition.to, pTransition.from))
+  );
+}
+
 export interface IStateNormalized extends IState {
   colorAttribute: string;
   fontColorAttribute: string;
